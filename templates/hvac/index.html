@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{BUSINESS_NAME}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "name": "{{BUSINESS_NAME}}",
+    "url": "{{SITE_URL}}",
+    "telephone": "{{PHONE_DISPLAY}}",
+    "email": "{{EMAIL}}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ADDRESS_STREET}}",
+      "addressLocality": "{{ADDRESS_CITY}}",
+      "addressRegion": "{{ADDRESS_STATE}}",
+      "postalCode": "{{ADDRESS_ZIP}}",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{GEO_LAT}}",
+      "longitude": "{{GEO_LNG}}"
+    },
+    "openingHours": "Mo-Su 00:00-24:00",
+    "priceRange": "$$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{GOOGLE_RATING}}",
+      "reviewCount": "{{REVIEW_COUNT}}"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --surface: #ffffff;
+      --text: #122033;
+      --muted: #5b6b7f;
+      --line: #d9e2ec;
+      --primary: {{COLOR_PRIMARY}};
+      --primary-dark: {{COLOR_PRIMARY_DARK}};
+      --accent: {{COLOR_ACCENT}};
+      --accent-dark: {{COLOR_ACCENT_DARK}};
+      --success: #0f9d58;
+      --shadow: 0 18px 40px rgba(18, 32, 51, 0.08);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .section { padding: 84px 0; }
+    .section-title {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.05;
+      margin: 14px 0 14px;
+      letter-spacing: -0.03em;
+    }
+    .section-copy {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .topbar {
+      background: #0d1b2a;
+      color: #dce8f5;
+      font-size: 14px;
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .topbar strong { color: white; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.85);
+      border-bottom: 1px solid rgba(217,226,236,0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 18px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-size: 22px;
+    }
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #73a4ff);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+    }
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--primary); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phone-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #edf5ff;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 30px;
+      background:
+        radial-gradient(circle at top left, rgba(15,98,254,0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255,122,0,0.10), transparent 30%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin: 16px 0;
+      max-width: 760px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .trust-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .trust-pill {
+      padding: 12px 14px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(217,226,236,0.8);
+    }
+    .hero-card-image {
+      min-height: 250px;
+      background:
+        linear-gradient(135deg, rgba(15,98,254,0.92), rgba(8,36,92,0.92)),
+        /* IMAGE: hero-card-photo */
+        url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+    }
+    .hero-card-image h3 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+    .hero-card-content {
+      padding: 24px;
+    }
+    .quote-form {
+      display: grid;
+      gap: 14px;
+    }
+    .quote-form input,
+    .quote-form select,
+    .quote-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      background: #fff;
+    }
+    .quote-form textarea { min-height: 96px; resize: vertical; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .tiny-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stats {
+      padding: 20px 0 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+    .stat span { color: var(--muted); }
+
+    .services-grid,
+    .why-grid,
+    .review-grid,
+    .areas-grid,
+    .footer-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .services-grid { grid-template-columns: repeat(4, 1fr); margin-top: 32px; }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #edf5ff;
+      color: var(--primary);
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 22px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .feature-image {
+      border-radius: 28px;
+      min-height: 520px;
+      background:
+        linear-gradient(rgba(10, 25, 47, 0.22), rgba(10, 25, 47, 0.22)),
+        /* IMAGE: why-us-photo */
+        url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80') center/cover;
+      box-shadow: var(--shadow);
+    }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .check {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      padding: 18px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .check-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--success);
+      font-size: 14px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 30px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+    .banner h3 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); }
+    .banner p { margin: 0; color: rgba(255,255,255,0.85); }
+
+    .review-grid { grid-template-columns: repeat(3, 1fr); margin-top: 34px; }
+    .stars { color: var(--accent); font-size: 18px; letter-spacing: 0.08em; }
+    .review-footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .areas-grid { grid-template-columns: repeat(4, 1fr); margin-top: 30px; }
+    .area-item {
+      background: white;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .cta-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    footer {
+      background: #0d1b2a;
+      color: #dce8f5;
+      padding: 60px 0 28px;
+      margin-top: 84px;
+    }
+    .footer-grid {
+      grid-template-columns: 1.1fr 0.8fr 0.8fr 1fr;
+      align-items: start;
+    }
+    footer h4 {
+      margin: 0 0 12px;
+      color: white;
+      font-size: 18px;
+    }
+    footer p,
+    footer li,
+    footer a {
+      color: #b7c7da;
+      margin: 0;
+    }
+    footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 30px;
+      padding-top: 20px;
+      color: #98abc1;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .split,
+      .cta-box,
+      .footer-grid,
+      .services-grid,
+      .review-grid,
+      .areas-grid,
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .why-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid,
+      .split,
+      .cta-box,
+      .services-grid,
+      .review-grid,
+      .areas-grid,
+      .stats-grid,
+      .footer-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-cta .phone-chip { display: none; }
+      .banner {
+        flex-direction: column;
+        align-items: start;
+      }
+      .section { padding: 64px 0; }
+      .hero { padding-top: 34px; }
+      .hero h1 { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div><strong>24/7 Emergency HVAC Service</strong> &bull; Same-day appointments available</div>
+      <div>Licensed &amp; insured &bull; Serving {{SERVICE_AREA_SHORT}}</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">❄</span>
+        <span>{{BUSINESS_NAME_SHORT}}</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#areas">Areas</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="phone-chip" href="tel:{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a>
+        <a class="btn btn-accent" href="#contact">Free Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Trusted Local Heating &amp; Cooling</span>
+          <h1>{{HERO_HEADLINE}}</h1>
+          <p>{{HERO_SUBHEAD}}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get Free Estimate</a>
+            <a class="btn btn-outline calendly-open" href="#">Book Appointment</a>
+            <a class="btn btn-outline" href="tel:{{PHONE_RAW}}">Call Now</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-pill">⭐ {{GOOGLE_RATING}}/5 Google rating</div>
+            <div class="trust-pill">Financing available</div>
+            <div class="trust-pill">Family owned since {{YEAR_FOUNDED}}</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" id="contact">
+          <div class="hero-card-image">
+            <div class="eyebrow" style="background: rgba(255,255,255,0.16); color: white;">Free Quote</div>
+            <h3>Need AC repair or a new system?</h3>
+            <p style="margin: 0; color: rgba(255,255,255,0.88);">Tell us what's going on and we'll reach out quickly.</p>
+          </div>
+          <div class="hero-card-content">
+            <form class="quote-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="{{WEB3FORMS_KEY}}" />
+              <input type="hidden" name="subject" value="New quote request — {{BUSINESS_NAME}}" />
+              <input type="hidden" name="redirect" value="false" />
+              <div class="form-grid">
+                <input type="text" name="name" placeholder="Full name" required />
+                <input type="tel" name="phone" placeholder="Phone number" required />
+              </div>
+              <div class="form-grid">
+                <input type="email" name="email" placeholder="Email address" />
+                <select name="service">
+                  <option value="">Service needed</option>
+                  <option>AC Repair</option>
+                  <option>Heating Repair</option>
+                  <option>New Installation</option>
+                  <option>Maintenance Plan</option>
+                  <option>Emergency Service</option>
+                </select>
+              </div>
+              <textarea name="message" placeholder="Describe the issue or project"></textarea>
+              <button class="btn btn-accent" type="submit" id="submit-btn">Get My Estimate</button>
+              <p class="tiny-note" id="form-status">By submitting, you agree to be contacted about your request.</p>
+            </form>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container stats">
+        <div class="stats-grid">
+          <div class="stat"><strong>{{STAT_JOBS}}</strong><span>Systems serviced</span></div>
+          <div class="stat"><strong>{{STAT_YEARS}}</strong><span>Years in business</span></div>
+          <div class="stat"><strong>24/7</strong><span>Emergency response</span></div>
+          <div class="stat"><strong>100%</strong><span>Licensed &amp; insured team</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <span class="eyebrow">Core Services</span>
+        <h2 class="section-title">Heating, cooling, and everything in between.</h2>
+        <p class="section-copy">
+          From same-day emergency repairs to full system replacements, we handle it all. No subcontractors — our licensed techs do the work.
+        </p>
+
+        <div class="services-grid">
+          <article class="card">
+            <div class="icon">❄️</div>
+            <h3>AC Repair</h3>
+            <p>Frozen coils, refrigerant issues, weak airflow, or a unit that won't turn on. Same-day diagnostics available.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🔥</div>
+            <h3>Heating Service</h3>
+            <p>Furnace repair, boiler tune-ups, heat pump troubleshooting, and emergency heating calls all winter long.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🏠</div>
+            <h3>System Installation</h3>
+            <p>High-efficiency replacements, smart thermostats, and ductwork upgrades. Financing options available.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🛠️</div>
+            <h3>Maintenance Plans</h3>
+            <p>Seasonal tune-ups that extend equipment life, improve efficiency, and catch problems before they become expensive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="container split">
+        <div class="feature-image"></div>
+        <div>
+          <span class="eyebrow">Why Homeowners Choose Us</span>
+          <h2 class="section-title">We show up on time, do the job right, and stand behind it.</h2>
+          <p class="section-copy" style="margin-bottom: 24px;">
+            No bait-and-switch pricing. No pushy upsells. Just honest work from licensed technicians who know the equipment.
+          </p>
+          <div class="why-grid">
+            <div class="check"><div class="check-badge">✓</div><div><strong>Licensed &amp; certified techs</strong><br><span style="color: var(--muted);">Every tech is licensed and background checked.</span></div></div>
+            <div class="check"><div class="check-badge">✓</div><div><strong>Upfront pricing</strong><br><span style="color: var(--muted);">You approve the price before any work starts.</span></div></div>
+            <div class="check"><div class="check-badge">✓</div><div><strong>Same-day dispatch</strong><br><span style="color: var(--muted);">Most calls are handled the day you call.</span></div></div>
+            <div class="check"><div class="check-badge">✓</div><div><strong>All major brands</strong><br><span style="color: var(--muted);">Carrier, Trane, Lennox, Rheem, and more.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="banner">
+          <div>
+            <h3>{{PROMO_TEXT}}</h3>
+            <p>Limited availability — call to schedule or use the form above.</p>
+          </div>
+          <a class="btn btn-accent" href="#contact">Claim Offer</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <span class="eyebrow">Customer Reviews</span>
+        <h2 class="section-title">What our customers say.</h2>
+        <p class="section-copy">Real reviews from real homeowners in {{SERVICE_AREA_SHORT}}.</p>
+
+        <div class="review-grid">
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <p>"{{REVIEW_1_TEXT}}"</p>
+            <div class="review-footer">{{REVIEW_1_NAME}} &bull; {{REVIEW_1_CITY}}</div>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <p>"{{REVIEW_2_TEXT}}"</p>
+            <div class="review-footer">{{REVIEW_2_NAME}} &bull; {{REVIEW_2_CITY}}</div>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <p>"{{REVIEW_3_TEXT}}"</p>
+            <div class="review-footer">{{REVIEW_3_NAME}} &bull; {{REVIEW_3_CITY}}</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <div class="container">
+        <span class="eyebrow">Service Area</span>
+        <h2 class="section-title">Proudly serving {{SERVICE_AREA_SHORT}}.</h2>
+        <p class="section-copy">
+          We're local. Our technicians live and work in the communities we serve — expect fast response times and no travel fees.
+        </p>
+        <div class="areas-grid">
+          <div class="area-item">{{AREA_1}}</div>
+          <div class="area-item">{{AREA_2}}</div>
+          <div class="area-item">{{AREA_3}}</div>
+          <div class="area-item">{{AREA_4}}</div>
+          <div class="area-item">{{AREA_5}}</div>
+          <div class="area-item">{{AREA_6}}</div>
+          <div class="area-item">{{AREA_7}}</div>
+          <div class="area-item">{{AREA_8}}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-box">
+        <div>
+          <span class="eyebrow">Ready to Book?</span>
+          <h2 class="section-title" style="font-size: clamp(30px, 4vw, 42px);">Same-day service is usually available. Call or fill out the form.</h2>
+          <p class="section-copy">
+            Whether it's an emergency or you're planning ahead, we'll get back to you fast. Most service calls are scheduled same or next day.
+          </p>
+          <div class="cta-list">
+            <div class="check"><div class="check-badge">✓</div><div><strong>No overtime fees on weekends</strong></div></div>
+            <div class="check"><div class="check-badge">✓</div><div><strong>Free estimates on new installs</strong></div></div>
+            <div class="check"><div class="check-badge">✓</div><div><strong>Financing with approved credit</strong></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top: 0;">Contact us directly</h3>
+          <p style="margin-bottom: 18px;">Fastest way to reach us:</p>
+          <div class="cta-list">
+            <div class="check"><div class="check-badge">✓</div><div>Call: <a href="tel:{{PHONE_RAW}}" style="color: var(--primary); font-weight: 700;">{{PHONE_DISPLAY}}</a></div></div>
+            <div class="check"><div class="check-badge">✓</div><div>Email: <a href="mailto:{{EMAIL}}" style="color: var(--primary); font-weight: 700;">{{EMAIL}}</a></div></div>
+            <div class="check"><div class="check-badge">✓</div><div>Or use the quote form above</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="color: white; margin-bottom: 12px;">
+          <span class="logo-mark">❄</span>
+          <span>{{BUSINESS_NAME_SHORT}}</span>
+        </div>
+        <p>Licensed heating and cooling service for homeowners in {{SERVICE_AREA_SHORT}}.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">AC Repair</a></li>
+          <li><a href="#">Heating Repair</a></li>
+          <li><a href="#">HVAC Installation</a></li>
+          <li><a href="#">Maintenance Plans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a></li>
+          <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <li>{{ADDRESS_STREET}}</li>
+          <li>{{ADDRESS_CITY_STATE_ZIP}}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; {{YEAR}} {{BUSINESS_NAME}}. All rights reserved.
+    </div>
+  </footer>
+  <!-- Chat widget config — no API key here, just client metadata -->
+  <script>
+    window.ChatConfig = {
+      clientId:     '{{CLIENT_SLUG}}',
+      workerUrl:    '{{WORKER_URL}}',
+      primaryColor: '{{COLOR_PRIMARY}}',
+      accentColor:  '{{COLOR_ACCENT}}',
+      businessName: '{{BUSINESS_NAME_SHORT}}',
+      calendlyUrl:  '{{CALENDLY_URL}}'
+    };
+  </script>
+  <script src="/chat-widget.js"></script>
+
+  <!-- Calendly -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <script src="https://assets.calendly.com/assets/external/widget.js"></script>
+  <script>
+    document.querySelectorAll('.calendly-open').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        Calendly.initPopupWidget({ url: '{{CALENDLY_URL}}' });
+      });
+    });
+  </script>
+
+  <!-- Form submission -->
+  <script>
+    document.getElementById('quote-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('submit-btn');
+      var status = document.getElementById('form-status');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(this)
+        });
+        var data = await res.json();
+        if (data.success) {
+          status.textContent = "✓ Got it! We'll reach out shortly.";
+          status.style.color = '#0f9d58';
+          this.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        status.textContent = 'Something went wrong — please call us directly.';
+        status.style.color = '#d93025';
+      }
+      btn.textContent = 'Get My Estimate';
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

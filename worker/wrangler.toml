@@ -1,0 +1,12 @@
+name = "hvac-chat-proxy"
+main = "index.js"
+compatibility_date = "2024-09-01"
+
+# KV namespace — create with: wrangler kv namespace create CLIENT_CONFIGS
+# Then paste the id below
+[[kv_namespaces]]
+binding = "CLIENT_CONFIGS"
+id = "your_kv_namespace_id_here"
+
+# ANTHROPIC_API_KEY is set as a secret (never in this file):
+# wrangler secret put ANTHROPIC_API_KEY

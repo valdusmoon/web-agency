@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{POST_TITLE}} | {{BUSINESS_NAME_SHORT}}</title>
+  <meta name="description" content="{{POST_META_DESCRIPTION}}" />
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --surface: #ffffff;
+      --text: #122033;
+      --muted: #5b6b7f;
+      --line: #d9e2ec;
+      --primary: {{COLOR_PRIMARY}};
+      --primary-dark: {{COLOR_PRIMARY_DARK}};
+      --accent: {{COLOR_ACCENT}};
+      --shadow: 0 18px 40px rgba(18, 32, 51, 0.08);
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
+    a { color: var(--primary); text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+
+    /* Nav */
+    header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(217,226,236,0.7); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 18px; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+    .logo-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), #73a4ff); color: white; display: grid; place-items: center; }
+    .phone-chip { padding: 10px 14px; border-radius: 999px; background: #edf5ff; font-weight: 800; color: var(--primary); white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 700; cursor: pointer; font-size: 15px; }
+    .btn-accent { background: var(--accent); color: white; }
+
+    /* Article */
+    .post-wrap { max-width: 740px; margin: 0 auto; padding: 60px 0 80px; }
+    .post-eyebrow { display: inline-block; padding: 5px 12px; border-radius: 999px; background: #eaf2ff; color: var(--primary); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 16px; }
+    .post-title { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 16px; }
+    .post-meta { color: var(--muted); font-size: 15px; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .post-body h2 { font-size: 26px; letter-spacing: -0.02em; margin: 40px 0 12px; }
+    .post-body p { margin: 0 0 20px; font-size: 17px; }
+    .post-body ul, .post-body ol { margin: 0 0 20px; padding-left: 24px; font-size: 17px; }
+    .post-body li { margin-bottom: 8px; }
+
+    /* CTA box */
+    .post-cta { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border-radius: 24px; padding: 32px; margin-top: 48px; }
+    .post-cta h3 { margin: 0 0 10px; font-size: 24px; }
+    .post-cta p { margin: 0 0 20px; color: rgba(255,255,255,0.85); }
+    .btn-white { background: white; color: var(--primary); font-weight: 800; }
+
+    footer { background: #0d1b2a; color: #b7c7da; padding: 32px 0; margin-top: 80px; font-size: 14px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">
+        <span class="logo-mark">❄</span>
+        <span>{{BUSINESS_NAME_SHORT}}</span>
+      </a>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a class="phone-chip" href="tel:{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a>
+        <a class="btn btn-accent" href="/#contact">Free Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="post-wrap">
+        <span class="post-eyebrow">{{POST_CATEGORY}}</span>
+        <h1 class="post-title">{{POST_TITLE}}</h1>
+        <div class="post-meta">{{BUSINESS_NAME_SHORT}} &bull; {{POST_DATE}} &bull; {{SERVICE_AREA_SHORT}}</div>
+        <div class="post-body">
+          {{POST_BODY}}
+        </div>
+        <div class="post-cta">
+          <h3>Need help with your HVAC system?</h3>
+          <p>{{BUSINESS_NAME_SHORT}} serves {{SERVICE_AREA_SHORT}}. Call us or get a free estimate online.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-white" href="/#contact">Get a Free Estimate</a>
+            <a class="btn" style="background:rgba(255,255,255,0.15);color:white;" href="tel:{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; {{YEAR}} {{BUSINESS_NAME}}. All rights reserved.</span>
+      <a href="/" style="color:#b7c7da;">Back to home</a>
+    </div>
+  </footer>
+
+</body>
+</html>
